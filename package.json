@@ -1,34 +1,8 @@
 {
-  "name": "juice-shop",
-  "version": "19.1.1",
-  "private": true,
-  "description": "Probably the most modern and sophisticated insecure web application",
-  "keywords": [
-    "web security",
-    "web application security",
-    "webappsec",
-    "owasp",
-    "pentest",
-    "pentesting",
-    "security",
-    "vulnerable",
-    "vulnerability",
-    "broken",
-    "bodgeit",
-    "ctf",
-    "capture the flag",
-    "awareness"
-  ],
-  "homepage": "https://owasp-juice.shop",
+  "author": "Björn Kimminich \u003cbjoern.kimminich@owasp.org\u003e (https://kimminich.de)",
   "bugs": {
     "url": "https://github.com/juice-shop/juice-shop/issues"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/juice-shop/juice-shop.git"
-  },
-  "license": "MIT",
-  "author": "Björn Kimminich <bjoern.kimminich@owasp.org> (https://kimminich.de)",
   "contributors": [
     "Björn Kimminich",
     "Jannik Hollenbach",
@@ -47,75 +21,12 @@
     "aaryan10",
     "..."
   ],
-  "scripts": {
-    "build:frontend": "cd frontend && npm run build",
-    "build:server": "tsc",
-    "cypress:open": "cypress open",
-    "cypress:run": "cypress run",
-    "frisby": "nyc --report-dir=./build/reports/coverage/api-tests jest --silent --runInBand --forceExit",
-    "postinstall": "cd frontend && npm install && cd .. && npm run build:frontend && (npm run --silent build:server || cd .)",
-    "lint": "eslint *.ts data lib models routes test/**/*.ts views && cd frontend && npm run lint && npm run lint:scss && cd ..",
-    "lint:config": "schema validate -s config.schema.yml",
-    "lint:fix": "eslint *.ts data lib models routes test/**/*.ts views rsn --fix && cd frontend && npm run lint:fix && cd ..",
-    "package": "grunt package",
-    "package:ci": "npm prune --production && npm dedupe && cd frontend && npm prune --production && cd .. && npm run --silent sbom && grunt package",
-    "serve": "concurrently --kill-others \"ts-node app.ts\" \"cd frontend && npm run start\"",
-    "serve:dev": "concurrently --kill-others \"ts-node-dev app.ts\" \"cd frontend && npm run start\"",
-    "start": "node build/app",
-    "test": "cd frontend && npm run test -- --watch=false --source-map=true && cd .. && npm run test:server",
-    "test:chromium": "cd frontend && npm run test -- --watch=false --source-map=false --browsers=ChromiumHeadless && cd .. && npm run test:server",
-    "test:server": "nyc --report-dir=./build/reports/coverage/server-tests mocha -r ts-node/register -r source-map-support/register --recursive test/server/**/*.ts",
-    "test:api": "npm run frisby",
-    "rsn": "ts-node rsn/rsn.ts",
-    "rsn:verbose": "ts-node rsn/rsn-verbose.ts",
-    "rsn:update": "ts-node rsn/rsn-update.ts",
-    "vagrant": "cd vagrant && vagrant up",
-    "sbom": "npm run sbom:json && npm run sbom:xml",
-    "sbom:json": "cyclonedx-npm --omit=dev --output-format=JSON --output-file=bom.json",
-    "sbom:xml": " cyclonedx-npm --omit=dev --output-format=XML  --output-file=bom.xml"
-  },
-  "jest": {
-    "transform": {
-      "^.+\\.[tj]s$": [
-        "ts-jest",
-        {
-          "diagnostics": false
-        }
-      ]
-    },
-    "globalSetup": "./test/apiTestsSetup.ts",
-    "globalTeardown": "./test/apiTestsTeardown.ts",
-    "modulePathIgnorePatterns": [
-      "/build"
-    ],
-    "setupFilesAfterEnv": [
-      "./test/apiTestsSetupJest.ts"
-    ],
-    "testMatch": [
-      "<rootDir>/test/api/*Spec.[jt]s"
-    ],
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      "/frontend/node_modules/"
-    ],
-    "testEnvironmentOptions": {
-      "url": "http://localhost"
-    }
-  },
-  "nyc": {
-    "extends": "@istanbuljs/nyc-config-typescript",
-    "all": true,
-    "include": [
-      "lib/*.ts",
-      "models/*.ts",
-      "routes/*.ts",
-      "server.ts"
-    ],
-    "reporter": [
-      "lcov",
-      "text-summary"
-    ]
-  },
+  "cpu": [
+    "x64",
+    "x32",
+    "arm64",
+    "arm"
+  ],
   "dependencies": {
     "body-parser": "^1.20.2",
     "check-dependencies": "^1.1.1",
@@ -132,7 +43,7 @@
     "ethers": "^6.13.2",
     "express": "^4.21.0",
     "express-ipfilter": "^1.3.2",
-    "express-jwt": "0.1.3",
+    "express-jwt": "6.0.0",
     "express-rate-limit": "^7.5.0",
     "express-robots-txt": "^0.4.1",
     "express-security.txt": "^2.0.0",
@@ -154,7 +65,7 @@
     "html-entities": "^1.4.0",
     "i18n": "^0.11.1",
     "js-yaml": "^3.14.0",
-    "jsonwebtoken": "0.4.0",
+    "jsonwebtoken": "9.0.0",
     "jssha": "^3.3.1",
     "juicy-chat-bot": "~0.9.0",
     "libxmljs2": "~0.37.0",
@@ -172,7 +83,7 @@
     "pug": "^3.0.3",
     "replace": "^1.2.2",
     "sanitize-filename": "^1.6.3",
-    "sanitize-html": "1.4.2",
+    "sanitize-html": "1.11.4",
     "semver": "^7.6.3",
     "sequelize": "^6.37.3",
     "serve-index": "^1.9.1",
@@ -187,6 +98,7 @@
     "yaml-schema-validator": "^1.2.3",
     "z85": "^0.0.2"
   },
+  "description": "Probably the most modern and sophisticated insecure web application",
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^2.0.0||^3.0.0",
     "@istanbuljs/nyc-config-typescript": "^1.0.2",
@@ -268,6 +180,68 @@
   "engines": {
     "node": "20 - 24"
   },
+  "heroku-run-build-script": true,
+  "homepage": "https://owasp-juice.shop",
+  "jest": {
+    "transform": {
+      "^.+\\.[tj]s$": [
+        "ts-jest",
+        {
+          "diagnostics": false
+        }
+      ]
+    },
+    "globalSetup": "./test/apiTestsSetup.ts",
+    "globalTeardown": "./test/apiTestsTeardown.ts",
+    "modulePathIgnorePatterns": [
+      "/build"
+    ],
+    "setupFilesAfterEnv": [
+      "./test/apiTestsSetupJest.ts"
+    ],
+    "testMatch": [
+      "\u003crootDir\u003e/test/api/*Spec.[jt]s"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/frontend/node_modules/"
+    ],
+    "testEnvironmentOptions": {
+      "url": "http://localhost"
+    }
+  },
+  "keywords": [
+    "web security",
+    "web application security",
+    "webappsec",
+    "owasp",
+    "pentest",
+    "pentesting",
+    "security",
+    "vulnerable",
+    "vulnerability",
+    "broken",
+    "bodgeit",
+    "ctf",
+    "capture the flag",
+    "awareness"
+  ],
+  "license": "MIT",
+  "name": "juice-shop",
+  "nyc": {
+    "extends": "@istanbuljs/nyc-config-typescript",
+    "all": true,
+    "include": [
+      "lib/*.ts",
+      "models/*.ts",
+      "routes/*.ts",
+      "server.ts"
+    ],
+    "reporter": [
+      "lcov",
+      "text-summary"
+    ]
+  },
   "os": [
     "win32",
     "linux",
@@ -275,17 +249,48 @@
     "freebsd",
     "openbsd"
   ],
-  "cpu": [
-    "x64",
-    "x32",
-    "arm64",
-    "arm"
-  ],
-  "heroku-run-build-script": true,
+  "overrides": {
+    "express-jwt": "6.0.0",
+    "jsonwebtoken": "9.0.0",
+    "sanitize-html": "1.11.4"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juice-shop/juice-shop.git"
+  },
+  "scripts": {
+    "build:frontend": "cd frontend \u0026\u0026 npm run build",
+    "build:server": "tsc",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "frisby": "nyc --report-dir=./build/reports/coverage/api-tests jest --silent --runInBand --forceExit",
+    "postinstall": "cd frontend \u0026\u0026 npm install \u0026\u0026 cd .. \u0026\u0026 npm run build:frontend \u0026\u0026 (npm run --silent build:server || cd .)",
+    "lint": "eslint *.ts data lib models routes test/**/*.ts views \u0026\u0026 cd frontend \u0026\u0026 npm run lint \u0026\u0026 npm run lint:scss \u0026\u0026 cd ..",
+    "lint:config": "schema validate -s config.schema.yml",
+    "lint:fix": "eslint *.ts data lib models routes test/**/*.ts views rsn --fix \u0026\u0026 cd frontend \u0026\u0026 npm run lint:fix \u0026\u0026 cd ..",
+    "package": "grunt package",
+    "package:ci": "npm prune --production \u0026\u0026 npm dedupe \u0026\u0026 cd frontend \u0026\u0026 npm prune --production \u0026\u0026 cd .. \u0026\u0026 npm run --silent sbom \u0026\u0026 grunt package",
+    "serve": "concurrently --kill-others \"ts-node app.ts\" \"cd frontend \u0026\u0026 npm run start\"",
+    "serve:dev": "concurrently --kill-others \"ts-node-dev app.ts\" \"cd frontend \u0026\u0026 npm run start\"",
+    "start": "node build/app",
+    "test": "cd frontend \u0026\u0026 npm run test -- --watch=false --source-map=true \u0026\u0026 cd .. \u0026\u0026 npm run test:server",
+    "test:chromium": "cd frontend \u0026\u0026 npm run test -- --watch=false --source-map=false --browsers=ChromiumHeadless \u0026\u0026 cd .. \u0026\u0026 npm run test:server",
+    "test:server": "nyc --report-dir=./build/reports/coverage/server-tests mocha -r ts-node/register -r source-map-support/register --recursive test/server/**/*.ts",
+    "test:api": "npm run frisby",
+    "rsn": "ts-node rsn/rsn.ts",
+    "rsn:verbose": "ts-node rsn/rsn-verbose.ts",
+    "rsn:update": "ts-node rsn/rsn-update.ts",
+    "vagrant": "cd vagrant \u0026\u0026 vagrant up",
+    "sbom": "npm run sbom:json \u0026\u0026 npm run sbom:xml",
+    "sbom:json": "cyclonedx-npm --omit=dev --output-format=JSON --output-file=bom.json",
+    "sbom:xml": " cyclonedx-npm --omit=dev --output-format=XML  --output-file=bom.xml"
+  },
   "standard": {
     "global": [
       "angular",
       "inject"
     ]
-  }
+  },
+  "version": "19.1.1"
 }
